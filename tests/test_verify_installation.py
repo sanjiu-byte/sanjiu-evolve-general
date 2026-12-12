@@ -32,6 +32,15 @@ class InstallationChecks(unittest.TestCase):
         self.assertEqual(r['cross_chat_activation'], 'not_checked')
         self.assertEqual(r['persistent_storage'], 'not_checked')
 
+    def test_new_release_requires_proof_tool(self):
+        self.manifest['version'] = '0.2.0'
+        for root in (self.source, self.installed):
+            (root / 'VERSION').write_text('0.2.0\n', 'utf-8')
+        self.manifest['files']['VERSION'] = check.digest(self.source / 'VERSION')
+        for root in (self.source, self.installed):
+            (root / 'PACKAGE.json').write_text(json.dumps(self.manifest), 'utf-8')
+        self.assertFalse(check.verify(self.source, self.installed)['files_ok'])
+
     def test_missing_reference(self):
         (self.installed / 'references/资料保存.md').unlink()
         self.assertFalse(check.verify(self.source, self.installed)['files_ok'])

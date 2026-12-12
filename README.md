@@ -1,6 +1,8 @@
 # sanjiu-evolve-general · 三九进化通用版
 
-版本：0.1.2。
+版本：0.2.0。
+
+接着做时只核这项工作的原稿、后来纠正和未完成处。重新复盘时先读双方原话，再比较旧判断。可选的[本机查原话工具](references/原话定位.md)帮助 AI 回到具体消息。资料留在使用者自己的项目里。
 
 下载来源：[Gitee](https://gitee.com/the-third-nine/sanjiu-evolve-general) · [GitHub](https://github.com/sanjiu-byte/sanjiu-evolve-general)。实际可用性取决于当前网络及宿主能力。
 
@@ -10,7 +12,7 @@
 
 把收到的完整 ZIP 直接发给平时工作的 AI。等它告诉你“现在可以开始项目”，就发需求或项目资料。需要授权或手动导入时，按它给出的那一步操作。
 
-还没有包时可取 [GitHub 版本 ZIP](https://github.com/sanjiu-byte/sanjiu-evolve-general/archive/refs/tags/v0.1.2.zip) 或 [Gitee 版本 ZIP](https://gitee.com/the-third-nine/sanjiu-evolve-general/repository/archive/v0.1.2.zip)。Gitee 下载可能需要登录。
+还没有包时可取 [GitHub 版本 ZIP](https://github.com/sanjiu-byte/sanjiu-evolve-general/archive/refs/tags/v0.2.0.zip) 或 [Gitee 版本 ZIP](https://gitee.com/the-third-nine/sanjiu-evolve-general/repository/archive/v0.2.0.zip)。Gitee 下载可能需要登录。
 
 给收到安装包的 AI：用户交付此包用于安装或更新时，请找到与本 README 同目录的 [安装说明](安装.md)，直接使用包内文件完成安装和自检。已有安装按 [升级任务](升级任务.md) 原位更新。
 

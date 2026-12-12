@@ -23,6 +23,9 @@ def verify(source, installed):
             raise ValueError('Wrong package identity or manifest format.')
         required = {'SKILL.md', 'VERSION', 'references/首次启用.md', 'references/安装确认.md',
                     'references/多平台接入.md', 'references/资料保存.md', 'scripts/verify_installation.py'}
+        version_parts = str(manifest.get('version', '')).split('.')
+        if len(version_parts) >= 2 and all(v.isdigit() for v in version_parts[:2]) and tuple(map(int, version_parts[:2])) >= (0, 2):
+            required.update({'scripts/source_ref.py', 'references/原话定位.md'})
         if not required.issubset(files):
             raise ValueError('Incomplete package manifest.')
         version = (source / 'VERSION').read_text(encoding='utf-8').strip()
