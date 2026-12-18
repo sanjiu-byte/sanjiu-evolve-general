@@ -26,6 +26,8 @@ def verify(source, installed):
         version_parts = str(manifest.get('version', '')).split('.')
         if len(version_parts) >= 2 and all(v.isdigit() for v in version_parts[:2]) and tuple(map(int, version_parts[:2])) >= (0, 2):
             required.update({'scripts/source_ref.py', 'references/原话定位.md'})
+        if len(version_parts) >= 2 and all(v.isdigit() for v in version_parts[:2]) and tuple(map(int, version_parts[:2])) >= (0, 3):
+            required.update({'scripts/check_handoff.py', 'references/交接核对.md'})
         if not required.issubset(files):
             raise ValueError('Incomplete package manifest.')
         version = (source / 'VERSION').read_text(encoding='utf-8').strip()

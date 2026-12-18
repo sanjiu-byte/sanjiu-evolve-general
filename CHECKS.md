@@ -1,5 +1,9 @@
 # 检查报告
 
+## v0.3.0 交接核对
+
+离线示例覆盖追加漏项、暂停、替代、版本错配、用户验收和异常输入。测试只证明工具行为，不能证明真实任务已节省时间。可用 python -B -m unittest discover -s tests 复查。
+
 ## v0.2.0 原话定位和版本核对
 
 [用法与边界](references/原话定位.md) · [离线测试](tests/test_source_ref.py)

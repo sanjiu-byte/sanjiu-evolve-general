@@ -35,3 +35,6 @@
 !references/原话定位.md
 !scripts/source_ref.py
 !tests/test_source_ref.py
+!references/交接核对.md
+!scripts/check_handoff.py
+!tests/test_handoff.py

@@ -41,6 +41,17 @@ class InstallationChecks(unittest.TestCase):
             (root / 'PACKAGE.json').write_text(json.dumps(self.manifest), 'utf-8')
         self.assertFalse(check.verify(self.source, self.installed)['files_ok'])
 
+    def test_v3_requires_the_handoff_tools(self):
+        self.manifest['version'] = '0.3.0'
+        for root in (self.source, self.installed):
+            (root / 'VERSION').write_text('0.3.0\n', 'utf-8')
+            for name in ('scripts/source_ref.py', 'references/原话定位.md'):
+                (root / name).write_text('fixture', 'utf-8')
+                self.manifest['files'][name] = check.digest(root / name)
+            self.manifest['files']['VERSION'] = check.digest(root / 'VERSION')
+            (root / 'PACKAGE.json').write_text(json.dumps(self.manifest), 'utf-8')
+        self.assertFalse(check.verify(self.source, self.installed)['files_ok'])
+
     def test_missing_reference(self):
         (self.installed / 'references/资料保存.md').unlink()
         self.assertFalse(check.verify(self.source, self.installed)['files_ok'])
