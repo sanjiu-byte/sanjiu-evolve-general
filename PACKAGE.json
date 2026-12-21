@@ -1,17 +1,17 @@
 {
   "name": "sanjiu-evolve-general",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "files": {
     ".gitattributes": "9a5b3e8c93ebcd35a580f2c2cf3b51cad2f4e5c1514a6984f454f36b355dacd8",
     ".gitignore": "319f1540ac2bafbfcf9a55c34d1af0a406f47772911d03caccf395f50fd1aecc",
-    "CHECKS.md": "ae0ce49c0f6484136db56fe86aca361da94e54d0e4e58e78b18cf7b0a16fb022",
+    "CHECKS.md": "193216c83a32fcd42ff9d1d1e25f074ba3983eef410e11a472c3306fa00fa00d",
     "LICENSE": "81bc3ba5c30f4fb5760770a1bfa2a89457f71e81bde1e235b0e43ec77ee62167",
-    "README.md": "08e7e56c6b3ade89b5da1d9c528ecc9a4138aa024fac226787d4c20f866c99a7",
-    "SKILL.md": "08874d1c0aa634905fbceaa1f50258f72d6db10f0837532b9700419b14164394",
-    "VERSION": "40b8eb4000a913a7791090535f291d3d369874162a89ef3c9e3d4e887a1b9e79",
+    "README.md": "2dda4b81f2a31612b55037559154fd7666554580c34ccf86a3e607c9c0505481",
+    "SKILL.md": "08929f5d29bc2b6fa5aab56b4f9fa13e89fbd144ae95dbd1142bd0bbe09bf7c0",
+    "VERSION": "f62184cee8787f2f6941c82041a5725d4edc9aa293ebe5dbf664406e82ec1fe1",
     "agents/openai.yaml": "8627428a2dc63cd0e6be651d67006fbfda971c433e7d69799f7af1e2abcdc038",
     "references/交接核对.md": "d9219e9b95bf03d5bc93c8a30ce58e60134bb3e0bc4739c286417b4936c648d5",
-    "references/任务边界与案例.md": "bb680de050b8796dbbc6ed4f0c6f9e761474c2eaa0eeb03db73ed71119957a4d",
+    "references/任务边界与案例.md": "850d1f3dbf83ba2d1de12a8484488524ea08182480d7314bbdc5785fd4e133d1",
     "references/原话定位.md": "ffd7ec4a92bff727f553b07c0ed2a77157285d2b8a6682baedc9642aab757c00",
     "references/多平台接入.md": "cdd270cdaf149e82fa8fc886d5f93b54d4983eefc1d15dc095f87c11ea57bc8c",
     "references/安装确认.md": "afedb9a5e3fc23cd90eeda20c131ca3a8ddb3e0b15878953c3b564078700c6ef",
@@ -31,9 +31,9 @@
     "tests/test_handoff.py": "3f3f2b25aef33a77609018efdfda53241aad74180327afd92909928bfce3c74e",
     "tests/test_source_ref.py": "4bbb536799b14758e8dfc79241d167781562709df550cf78548ca2a1ef8efa29",
     "tests/test_verify_installation.py": "e37fcf5e8b87ced543c85eb1c1152f8f21819cbdab4d229dddaf46e295e8e5e5",
-    "升级任务.md": "1eb3064d0a27276565b320d0198430934e564eaa1c31ae7cf05c5e6a94fce217",
+    "升级任务.md": "db3f9ed79bfa609029fa1f80ea77a827fe22b7510aaabcbe32588fc37997f342",
     "反馈回收任务.md": "79f827bc00aa86acc3837f81376493fd806804a51011372dfa2a8dc54dabc229",
-    "员工上手指南.md": "a69da91fc3065df9671471600a8950d553d0642023123c1b7837baec1a7cb052",
+    "员工上手指南.md": "116731e209ec7dbdb2b2d68a0b666b4b4367286bd1c422bcb111ce57bb8bcc59",
     "安装.md": "d3140feadb5f32557909dcb9a7cdd8db1ef9d94b8e5d87193ca81450d3620a37"
   }
 }
