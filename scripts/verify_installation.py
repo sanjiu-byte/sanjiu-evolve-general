@@ -32,6 +32,8 @@ def verify(source, installed):
             required.update({'tests/test_source_ref.py', 'references/交接核对.md', 'scripts/source_ref.py'})
         if len(version_parts) >= 2 and all(v.isdigit() for v in version_parts[:2]) and tuple(map(int, version_parts[:2])) >= (0, 5):
             required.update({'scripts/check_layout.py', 'references/换机与分区.md', 'tests/test_layout.py'})
+        if len(version_parts) >= 2 and all(v.isdigit() for v in version_parts[:2]) and tuple(map(int, version_parts[:2])) >= (0, 6):
+            required.update({'scripts/continuity.py', 'references/长对话接手.md', 'tests/test_continuity.py'})
         if not required.issubset(files):
             raise ValueError('Incomplete package manifest.')
         version = (source / 'VERSION').read_text(encoding='utf-8').strip()

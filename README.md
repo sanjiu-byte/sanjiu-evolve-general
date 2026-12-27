@@ -1,10 +1,12 @@
 # sanjiu-evolve-general · 三九进化通用版
 
+[换窗、换人或压缩后怎样接手](references/长对话接手.md)。对照原话保留已定条件、待选建议、没交齐的对象和下一步。只把本人明确确认的内容用在对应范围。
+
 遇到换机、切号或找不到分区，先[核窗口身份、继承范围和最后一条原话](references/换机与分区.md)。离线读回和应用内恢复分别验证。
 
 换人或换窗口时，先[对照发生变化的任务和文件](references/原话定位.md#先找发生变化的依据)。共享同一份来源可以合并读取，不要求用户重复提供。
 
-版本：0.5.0。
+版本：0.6.0。
 
 新需求到达时继续跟进前面的未完项，区分版本、试验与正式交付。见[交接核对](references/交接核对.md)。
 
@@ -18,7 +20,7 @@
 
 把收到的完整 ZIP 直接发给平时工作的 AI。等它告诉你“现在可以开始项目”，就发需求或项目资料。需要授权或手动导入时，按它给出的那一步操作。
 
-还没有包时可取 [GitHub 版本 ZIP](https://github.com/sanjiu-byte/sanjiu-evolve-general/archive/refs/tags/v0.5.0.zip) 或 [Gitee 版本 ZIP](https://gitee.com/the-third-nine/sanjiu-evolve-general/repository/archive/v0.5.0.zip)。Gitee 下载可能需要登录。
+还没有包时可取 [GitHub 版本 ZIP](https://github.com/sanjiu-byte/sanjiu-evolve-general/archive/refs/tags/v0.6.0.zip) 或 [Gitee 版本 ZIP](https://gitee.com/the-third-nine/sanjiu-evolve-general/repository/archive/v0.6.0.zip)。Gitee 下载可能需要登录。
 
 给收到安装包的 AI：用户交付此包用于安装或更新时，请找到与本 README 同目录的 [安装说明](安装.md)，直接使用包内文件完成安装和自检。已有安装按 [升级任务](升级任务.md) 原位更新。
 
