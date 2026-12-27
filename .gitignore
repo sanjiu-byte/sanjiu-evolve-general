@@ -38,3 +38,6 @@
 !references/交接核对.md
 !scripts/check_handoff.py
 !tests/test_handoff.py
+!scripts/check_layout.py
+!references/换机与分区.md
+!tests/test_layout.py
