@@ -35,6 +35,29 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def file_digest(path: Path) -> str:
+    """Stream a fresh hash of the complete file, including any trailing bytes."""
+    try:
+        if not path.is_file():
+            raise GuardError("missing_file", f"Input is not a regular file: {path}")
+        hasher = hashlib.sha256()
+        with path.open("rb") as stream:
+            before = os.fstat(stream.fileno())
+            block = memoryview(bytearray(min(256 * 1024, max(4096, before.st_size))))
+            while True:
+                n = stream.readinto(block)
+                if not n:
+                    break
+                hasher.update(block[:n])
+            after = path.stat()
+            fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns")
+            if any(getattr(before, k) != getattr(after, k) for k in fields):
+                raise GuardError("read_failed", f"File changed while reading: {path}")
+        return hasher.hexdigest()
+    except OSError as exc:
+        raise GuardError("read_failed", f"Cannot read file: {path} ({exc.__class__.__name__})") from exc
+
+
 def read_bytes(path: Path) -> bytes:
     try:
         if not path.is_file():
@@ -228,11 +251,11 @@ def load_session(path: str):
         frozen = read_bytes(session / filename)
         if digest(frozen) != manifest["snapshots"][filename] or digest(frozen) != source["sha256"]:
             raise GuardError("snapshot_changed", f"Frozen {name} changed; prepare a new session")
-        if digest(read_bytes(original)) != source["sha256"]:
+        if file_digest(original) != source["sha256"]:
             raise GuardError("source_changed", f"Original {name} changed; read current requirements and prepare a new session")
         data[name] = frozen
         source_paths.append(original.resolve())
-    if digest(read_bytes(session / "packet.md")) != manifest.get("packet_sha256"):
+    if file_digest(session / "packet.md") != manifest.get("packet_sha256"):
         raise GuardError("snapshot_changed", "Context packet changed; prepare a new session")
     validate_requirements(data["requirements"])
     spans = locate_spans(data["baseline"], data["scope"])

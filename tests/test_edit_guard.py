@@ -292,5 +292,27 @@ class EditGuardTests(unittest.TestCase):
                 self.assertEqual(result["semantic_check"], "not_evaluated")
 
 
+class StreamCheck(unittest.TestCase):
+    def test_binary_boundary_and_same_size_change(self):
+        with tempfile.TemporaryDirectory() as d:
+            source = Path(d) / "evidence.bin"
+            for size in (0, 1, 262143, 262144, 262145, 900003):
+                with self.subTest(size=size):
+                    payload = b"\xfe" * size
+                    source.write_bytes(payload)
+                    with mock.patch.object(Path, "read_bytes", side_effect=AssertionError):
+                        self.assertEqual(guard.file_digest(source), guard.digest(payload))
+                    if size:
+                        source.write_bytes(payload[:-1] + b"\xff")
+                        self.assertNotEqual(guard.file_digest(source), guard.digest(payload))
+
+    def test_missing_and_directory(self):
+        with tempfile.TemporaryDirectory() as d:
+            for item in (Path(d), Path(d) / "missing"):
+                with self.assertRaises(guard.GuardError) as err:
+                    guard.file_digest(item)
+                self.assertEqual(err.exception.code, "missing_file")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
